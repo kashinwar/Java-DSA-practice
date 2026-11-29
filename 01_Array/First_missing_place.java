@@ -1,3 +1,42 @@
+
+class Solution {
+    public int firstMissingPositive(int[] nums) {
+
+        int i = 0;
+
+        // Step 1: Place every number at its correct index
+        while (i < nums.length) {
+
+            int correctIndex = nums[i] - 1;
+
+            if (nums[i] > 0 &&
+                nums[i] <= nums.length &&
+                nums[i] != nums[correctIndex]) {
+
+                // Swap current number with its correct position
+                int temp = nums[i];
+                nums[i] = nums[correctIndex];
+                nums[correctIndex] = temp;
+
+            } else {
+                i++;
+            }
+        }
+
+        // Step 2: Find the first number at the wrong index
+        for (int j = 0; j < nums.length; j++) {
+
+            if (nums[j] != j + 1) {
+                return j + 1;
+            }
+        }
+
+        // Step 3: All numbers from 1 to n are present
+        return nums.length + 1;
+    }
+}
+
+
 // Given an unsorted integer array nums. Return the smallest positive integer that is not present in nums.
 
 // You must implement an algorithm that runs in O(n) time and uses O(1) auxiliary space.
